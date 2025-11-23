@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>COMPOR R.L</title>
+  <link rel="stylesheet" href="El CSS.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login-wrap">
+  <div class="login-card">
+    <div class="company-logo" style="display:flex; flex-direction:column; align-items:center; margin-bottom:15px;">
+      <img src="logocompor.png" alt="Logo COMPOR" style="width:100px; height:auto; border-radius:12px;">
+    </div>
+    <h2>COMPOR R.L</h2>
+    <p class="small" style="margin-bottom:20px">Sistema de Gestión de Cacao</p>
+    <input id="loginUser" class="input" placeholder="Usuario" />
+    <input id="loginPass" class="input" type="password" placeholder="Contraseña" />
+    <div style="margin-top:15px">
+      <button class="btn" onclick="doLogin()">Ingresar</button>
+    </div>
+    <p id="loginError" style="color:crimson;margin-top:10px"></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand" style="text-align:center; padding:15px 0;">
+      <div class="logo" style="margin-bottom:8px;">
+        <img src="logocompor.png" alt="Logo COMPOR" style="width:70px; height:auto; border-radius:10px;">
+        <h1>COMPOR R.L</h1>
+        <div class="small">Gestión de Cacao</div>
+      </div>
+    </div>
+    <nav>
+      <button data-section="inicio" class="active">🏠 Inicio</button>
+      <button data-section="acopio">📦 Gestión de Acopio</button>
+      <button data-section="proveedores">👥 Proveedores</button>
+      <button data-section="finanzas">💰 Finanzas</button>
+      <button data-section="reportes">📊 Reportes</button>
+      <button data-section="ajustes">⚙️ Ajustes</button>
+    </nav>
+
+    <!-- Cerrar sesión al final del sidebar -->
+    <div style="margin-top:auto; padding:15px; text-align:center;">
+      <button class="btn secondary" onclick="logout()">🚪 Cerrar Sesión</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="header">
+      <div id="hamb" class="hamb">☰</div>
+      <h2 id="pageTitle">Inicio</h2>
+      <div style="flex:1"></div>
+      <div id="userArea">👤 <strong id="userName">Invitado</strong></div>
+    </div>
+
+    <div class="container">
+      <!-- INICIO: ahora contiene solo la tabla (actividad reciente / inventario) y luego la info de empresa -->
+      <div id="inicio" class="section active">
+
+        <!-- CONTENIDO DE "Nuestra Empresa" MOVIDO AQUÍ (después de la tabla) -->
+        <div id="empresa-moved" style="margin-top:25px">
+          <div class="company-info">
+            <div class="company-logo">🌱</div>
+            <h1>COMPOR R.L</h1>
+            <p class="small">Cooperativa de Productores de Cacao</p>
+          </div>
+
+        <div style="margin-top:10px">
+          <h3>Actividad Reciente / Inventario</h3>
+          <div style="background:var(--card);padding:15px;border-radius:12px;max-height:350px;overflow-y:auto">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Tipo</th>
+                  <th>Descripción</th>
+                  <th>Cantidad</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="recent-activity"></tbody>
+            </table>
+          </div>
+        </div>
+
+          <div class="about-grid" style="margin-top:12px">
+            <div class="about-card">
+              <h3>🏭 Nuestra Misión</h3>
+              <p>Producir y comercializar cacao de la más alta calidad, impulsando el desarrollo sostenible de nuestros socios productores y contribuyendo al bienestar de nuestras comunidades mediante prácticas agrícolas responsables y comercio justo.</p>
+            </div>
+            <div class="about-card">
+              <h3>👁️ Nuestra Visión</h3>
+              <p>Ser reconocidos como la cooperativa líder en la producción de cacao premium a nivel nacional...</p>
+            </div>
+            <div class="about-card">
+              <h3>💎 Nuestros Valores</h3>
+              <ul>
+                <li><strong>Calidad:</strong> Excelencia en cada grano de cacao</li>
+                <li><strong>Compromiso:</strong> Con nuestros socios y clientes</li>
+                <li><strong>Sostenibilidad:</strong> Prácticas ambientalmente responsables</li>
+                <li><strong>Transparencia:</strong> En todas nuestras operaciones</li>
+                <li><strong>Innovación:</strong> Mejora continua en procesos</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- resto de secciones conservadas -->
+      <!-- GESTIÓN DE ACOPIO -->
+      <div id="acopio" class="section">
+        <h2>Gestión de Acopio</h2>
+        <div class="card-grid">
+          <div class="card-btn" onclick="openSubview('compras')"><h3>🏭 Compras</h3><div class="small">Registrar compras de cacao</div></div>
+          <div class="card-btn" onclick="openSubview('ventas')"><h3>📈 Ventas</h3><div class="small">Registrar ventas de cacao</div></div>
+          <div class="card-btn" onclick="openSubview('inventario')"><h3>📊 Inventario</h3><div class="small">Control de stock y ubicaciones</div></div>
+          <div class="card-btn" onclick="openSubview('procesos')"><h3>🔄 Procesos</h3><div class="small">Seguimiento del cacao</div></div>
+        </div>
+      </div>
+
+      <!-- PROVEEDORES -->
+      <div id="proveedores" class="section">
+        <h2>Gestión de Proveedores</h2>
+        <div class="tabs">
+          <div class="tab active" data-tab="cert">Socios Certificados</div>
+          <div class="tab" data-tab="conv">Proveedores Convencionales</div>
+          <div class="tab" data-tab="cli">Clientes</div>
+        </div>
+
+        <div id="tab-cert" style="margin-top:15px">
+          <button class="btn" onclick="openProviderModal('cert')">➕ Agregar Socio Certificado</button>
+          <table class="table" id="table-cert" style="margin-top:10px">
+            <thead><tr><th>Nombre</th><th>Comunidad</th><th>Contacto</th><th>Meta Anual (kg)</th><th>Total Entregado</th><th>Faltante</th><th>Acción</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div id="tab-conv" style="display:none;margin-top:15px">
+          <button class="btn" onclick="openProviderModal('conv')">➕ Agregar Proveedor Convencional</button>
+          <table class="table" id="table-conv" style="margin-top:10px">
+            <thead><tr><th>Nombre</th><th>Comunidad</th><th>Contacto</th><th>Total Vendido (kg)</th><th>Acción</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div id="tab-cli" style="display:none;margin-top:15px">
+          <button class="btn" onclick="openProviderModal('cli')">➕ Agregar Cliente</button>
+          <table class="table" id="table-cli" style="margin-top:10px">
+            <thead><tr><th>Nombre</th><th>Contacto</th><th>Meta Compra (kg)</th><th>Total Proporcionado</th><th>Faltante</th><th>Acción</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FINANZAS -->
+      <div id="finanzas" class="section">
+        <h2>Gestión Financiera</h2>
+        <div class="metric-row">
+          <div class="metric"><div class="small">Ingresos Totales</div><div id="fin-ingresos">$0.00</div></div>
+          <div class="metric"><div class="small">Egresos Totales</div><div id="fin-egresos">$0.00</div></div>
+          <div class="metric"><div class="small">Ganancia Neta</div><div id="fin-neto">$0.00</div></div>
+        </div>
+        <div style="margin-top:20px"><button class="btn" onclick="openModal('modal-add-transaction')">➕ Agregar Transacción</button></div>
+        <div style="margin-top:20px">
+          <table class="table" id="table-transactions">
+            <thead><tr><th>Fecha</th><th>Tipo</th><th>Descripción</th><th>Monto</th><th>Forma de Pago</th><th>Acción</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REPORTES -->
+      <div id="reportes" class="section">
+        <h2>Reportes y Análisis</h2>
+        <div class="filter-bar">
+          <label>Desde: <input type="date" id="rep-from" class="input"></label>
+          <label>Hasta: <input type="date" id="rep-to" class="input"></label>
+          <select id="rep-type" class="input">
+            <option value="compras">Compras</option>
+            <option value="ventas">Ventas</option>
+            <option value="inventario">Inventario</option>
+            <option value="proveedores">Proveedores</option>
+          </select>
+          <button class="btn" onclick="generateReport()">📊 Generar Reporte</button>
+          <button class="btn secondary" onclick="exportJSON('export')">💾 Exportar JSON</button>
+        </div>
+        <div id="report-output" style="margin-top:20px"></div>
+      </div>
+
+      <!-- AJUSTES -->
+      <div id="ajustes" class="section">
+        <h2>Ajustes del Sistema</h2>
+        <div class="about-card">
+          <h3>👥 Gestión de Usuarios</h3>
+          <div class="metric-row">
+            <div class="card-btn" onclick="openModal('modal-users')"><h3>👨‍💼 Administrador</h3></div>
+            <div class="card-btn" onclick="openModal('modal-users')"><h3>📦 Encargado de Acopio</h3></div>
+            <div class="card-btn" onclick="openModal('modal-users')"><h3>👁️ Gerente</h3></div>
+          </div>
+        </div>
+
+        <div class="about-card">
+          <h3>⚙️ Configuración</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn" onclick="toggleTheme()">🎨 Cambiar Tema</button>
+            <button class="btn" onclick="exportJSON('backup')">💾 Respaldar Datos</button>
+            <button class="btn secondary" onclick="importData()">📤 Importar Datos</button>
+          </div>
+          <div style="margin-top:15px;">
+            <label class="small">Importar desde JSON: <input type="file" id="import-file" accept=".json"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBVIEWS (se mantienen, sin muchos cambios estructurales) -->
+<!-- Compras -->
+<div id="sub-compras" class="subview hidden">
+  <div class="top">
+    <h3>🏭 Registrar Compra de Cacao</h3>
+    <div><button class="btn secondary" onclick="closeSubview('compras')">⬅ Volver</button></div>
+  </div>
+  <div class="body">
+    <div class="form-row">
+      <input id="comp-fecha" type="date" class="input">
+      <select id="comp-proveedor" class="input"><option value="">--Seleccione Proveedor--</option></select>
+      <select id="comp-tipo-cacao" class="input"><option value="certificado">Cacao Certificado</option><option value="convencional">Cacao Convencional</option></select>
+      <input id="comp-cantidad" type="number" class="input" placeholder="Cantidad (kg)" step="0.1">
+      <input id="comp-costo" type="number" class="input" placeholder="Costo por kg" step="0.01">
+    </div>
+    <div class="form-row">
+      <select id="comp-pago" class="input"><option>Efectivo</option><option>Cheque</option><option>Crédito</option></select>
+      <input id="comp-observaciones" class="input" placeholder="Observaciones">
+      <button class="btn" onclick="addCompra()">➕ Registrar Compra</button>
+    </div>
+    <table class="table" id="table-compras">
+      <thead><tr><th>Fecha</th><th>Proveedor</th><th>Tipo</th><th>Cantidad</th><th>Costo/kg</th><th>Total</th><th>Pago</th><th>Ubicación</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Ventas -->
+<div id="sub-ventas" class="subview hidden">
+  <div class="top">
+    <h3>📈 Registrar Venta de Cacao</h3>
+    <div><button class="btn secondary" onclick="closeSubview('ventas')">⬅ Volver</button></div>
+  </div>
+  <div class="body">
+    <div class="form-row">
+      <input id="vent-fecha" type="date" class="input">
+      <input id="vent-cliente" class="input" placeholder="Cliente">
+      <select id="vent-calidad" class="input"><option value="A">Calidad A</option><option value="B">Calidad B</option><option value="C">Calidad C</option></select>
+      <input id="vent-cantidad" type="number" class="input" placeholder="Cantidad (kg)" step="0.1">
+      <input id="vent-precio" type="number" class="input" placeholder="Precio por kg" step="0.01">
+    </div>
+    <div class="form-row">
+      <select id="vent-pago" class="input"><option>Efectivo</option><option>Cheque</option><option>Crédito</option></select>
+      <input id="vent-observaciones" class="input" placeholder="Observaciones">
+      <button class="btn" onclick="addVenta()">💰 Registrar Venta</button>
+    </div>
+    <table class="table" id="table-ventas">
+      <thead><tr><th>Fecha</th><th>Cliente</th><th>Calidad</th><th>Cantidad</th><th>Precio/kg</th><th>Total</th><th>Pago</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Inventario -->
+<div id="sub-inventario" class="subview hidden">
+  <div class="top">
+    <h3>📊 Control de Inventario</h3>
+    <div>
+      <button class="btn" onclick="filtrarPorFecha()">📅 Filtrar por Fecha</button>
+      <button class="btn secondary" onclick="closeSubview('inventario')">⬅ Volver</button>
+    </div>
+  </div>
+  <div class="body">
+    <div class="filter-bar">
+      <input type="date" id="inv-fecha-desde" class="input">
+      <input type="date" id="inv-fecha-hasta" class="input">
+      <button class="btn" onclick="filtrarPorUbicacion('todas')">Todas</button>
+      <button class="btn" onclick="filtrarPorUbicacion('fermentacion')" style="background:#E74C3C">Fermentación</button>
+      <button class="btn" onclick="filtrarPorUbicacion('secado')" style="background:#F39C12">Secado</button>
+      <button class="btn" onclick="filtrarPorUbicacion('bodega')" style="background:#27AE60">Bodega</button>
+      <button class="btn" onclick="filtrarPorUbicacion('listo')" style="background:#3498DB">Listo</button>
+    </div>
+
+    <table class="table" id="table-inventario">
+      <thead>
+        <tr>
+          <th>Fecha Compra</th><th>Proveedor</th><th>Tipo</th><th>Cantidad</th><th>Ubicación</th><th>Días en Proceso</th><th>Config. Días</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Procesos -->
+<div id="sub-procesos" class="subview hidden">
+  <div class="top">
+    <h3>🔄 Seguimiento de Procesos</h3>
+    <div><button class="btn secondary" onclick="closeSubview('procesos')">⬅ Volver</button></div>
+  </div>
+  <div class="body">
+    <div class="filter-bar">
+      <input type="date" id="proc-fecha" class="input">
+      <button class="btn" onclick="moverLoteCompleto()">🔄 Mover Lote por Fecha</button>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric" style="background:#E74C3C"><div class="small">En Fermentación</div><div id="proc-fermentacion">0 kg</div></div>
+      <div class="metric" style="background:#F39C12"><div class="small">En Secado</div><div id="proc-secado">0 kg</div></div>
+      <div class="metric" style="background:#27AE60"><div class="small">En Bodega</div><div id="proc-bodega">0 kg</div></div>
+      <div class="metric" style="background:#3498DB"><div class="small">Listo para Venta</div><div id="proc-listo">0 kg</div></div>
+    </div>
+
+    <table class="table" id="table-procesos">
+      <thead><tr><th>Fecha Ingreso</th><th>Lote</th><th>Proveedor</th><th>Cantidad</th><th>Ubicación Actual</th><th>Tiempo en Estado</th><th>Acciones</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODALES (proveedor, transacción) -->
+<div id="modal-provider" class="subview hidden" style="max-width:600px;height:auto;top:45%">
+  <div class="top"><h3 id="modal-prov-title">Agregar Proveedor</h3><div><button class="btn secondary" onclick="closeModal('modal-provider')">✕ Cerrar</button></div></div>
+  <div class="body">
+    <div class="form-row">
+      <input id="prov-nombre" class="input" placeholder="Nombre completo">
+      <input id="prov-comunidad" class="input" placeholder="Comunidad">
+    </div>
+    <div class="form-row">
+      <input id="prov-contacto" class="input" placeholder="Teléfono/Contacto">
+      <input id="prov-cedula" class="input" placeholder="Cédula/Identificación">
+    </div>
+    <div class="form-row"><input id="prov-meta" type="number" class="input" placeholder="Meta Anual (kg)"></div>
+    <div style="margin-top:15px"><button class="btn" onclick="saveProvider()">💾 Guardar Proveedor</button></div>
+  </div>
+</div>
+
+<div id="modal-add-transaction" class="subview hidden" style="max-width:600px;height:auto;top:45%">
+  <div class="top"><h3>➕ Agregar Transacción</h3><div><button class="btn secondary" onclick="closeModal('modal-add-transaction')">✕ Cerrar</button></div></div>
+  <div class="body">
+    <div class="form-row">
+      <input id="tran-fecha" type="date" class="input">
+      <select id="tran-tipo" class="input"><option value="ingreso">Ingreso</option><option value="egreso">Egreso</option></select>
+    </div>
+    <div class="form-row">
+      <input id="tran-desc" class="input" placeholder="Descripción">
+      <input id="tran-monto" type="number" class="input" placeholder="Monto" step="0.01">
+    </div>
+    <div class="form-row">
+      <select id="tran-pago" class="input"><option>Efectivo</option><option>Cheque</option><option>Crédito</option></select>
+      <button class="btn" onclick="saveTransaction()">💾 Guardar Transacción</button>
+    </div>
+  </div>
+</div>
+
+<script src="EL JAVA.js"></script>
+</body>
+</html>
